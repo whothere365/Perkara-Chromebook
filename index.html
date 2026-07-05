@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berkas Perkara — Kasus Chromebook Nadiem Makarim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181C;
+    --ink-2:#2C313A;
+    --paper:#E6E1D6;
+    --paper-2:#F1EDE4;
+    --card:#F3EFE6;
+    --stamp:#A8221E;      /* merah berkas: vonis & memberatkan */
+    --seal:#1C5450;       /* hijau segel: bebas & meringankan */
+    --amber:#B5781A;      /* sorot: kebijakan & angka */
+    --rule:rgba(22,24,28,.16);
+    --rule-strong:rgba(22,24,28,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:18px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(22,24,28,.025) 1px,transparent 1px);
+    background-size:100% 30px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"Spline Sans Mono",monospace}
+
+  /* ---------- MASTHEAD ---------- */
+  header.mast{padding:54px 0 30px;border-bottom:2px solid var(--ink)}
+  .filetag{
+    font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-2);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:26px
+  }
+  .filetag .stampbox{
+    border:1.5px solid var(--stamp);color:var(--stamp);padding:3px 9px;border-radius:3px;
+    transform:rotate(-2deg);font-weight:600
+  }
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(38px,8vw,72px);line-height:.96;letter-spacing:-.02em;
+    text-transform:uppercase
+  }
+  h1 .thin{display:block;font-weight:500;font-size:clamp(20px,4.4vw,34px);
+    letter-spacing:-.01em;text-transform:none;color:var(--ink-2);margin-top:10px}
+  .dek{font-size:19px;color:var(--ink-2);max-width:60ch;margin-top:20px;font-style:italic}
+
+  /* ---------- VERDICT SPLIT (signature) ---------- */
+  .verdict{margin:38px 0 10px;border:2px solid var(--ink);background:var(--card)}
+  .verdict .vhead{
+    background:var(--ink);color:var(--paper);padding:12px 18px;
+    font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px
+  }
+  .split{display:grid;grid-template-columns:1fr 1fr}
+  .split>div{padding:22px 20px}
+  .split .acquit{border-right:1px solid var(--rule-strong)}
+  .vlabel{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;margin-bottom:8px}
+  .acquit .vlabel{color:var(--seal)}
+  .guilty .vlabel{color:var(--stamp)}
+  .vbig{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+  .acquit .vbig{color:var(--seal)}
+  .guilty .vbig{color:var(--stamp)}
+  .vsub{font-size:15.5px;color:var(--ink-2);margin-top:9px}
+  .sentence{border-top:2px solid var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px 30px}
+  .sentence .pill{font-family:"Spline Sans Mono",monospace;font-size:13px}
+  .sentence .pill b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;display:block;letter-spacing:-.01em}
+  .vote{margin-left:auto;text-align:right;font-family:"Spline Sans Mono",monospace;font-size:12px;color:var(--ink-2)}
+  .vote b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;color:var(--ink);display:block}
+
+  /* ---------- SECTION LABEL ---------- */
+  .seclabel{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-2);margin:52px 0 4px;display:flex;align-items:center;gap:12px}
+  .seclabel::after{content:"";flex:1;height:1px;background:var(--rule-strong)}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;margin-top:30px;padding-left:0}
+  .entry{position:relative;display:grid;grid-template-columns:96px 1fr;gap:0;
+    padding-bottom:30px}
+  .entry .spinecol{position:relative}
+  .entry .spinecol::before{content:"";position:absolute;left:11px;top:6px;bottom:-30px;width:2px;background:var(--rule-strong)}
+  .entry:last-child .spinecol::before{display:none}
+  .dot{position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--ink)}
+  .entry.phase-policy .dot{border-color:var(--amber)}
+  .entry.phase-probe .dot{border-color:var(--ink-2)}
+  .entry.phase-trial .dot{border-color:var(--ink)}
+  .entry.phase-verdict .dot{background:var(--stamp);border-color:var(--stamp);
+    box-shadow:0 0 0 5px rgba(168,34,30,.18)}
+  .date{font-family:"Spline Sans Mono",monospace;font-size:12.5px;font-weight:600;
+    color:var(--ink-2);padding-top:3px;letter-spacing:.02em}
+  .ecard{background:var(--card);border:1px solid var(--rule-strong);border-left:4px solid var(--ink-2);
+    padding:15px 17px;margin-left:4px}
+  .entry.phase-policy .ecard{border-left-color:var(--amber)}
+  .entry.phase-probe .ecard{border-left-color:var(--ink-2)}
+  .entry.phase-trial .ecard{border-left-color:var(--ink)}
+  .entry.phase-verdict .ecard{border-left-color:var(--stamp);background:#F6ECE9}
+  .ephase{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+  .entry.phase-policy .ephase{color:var(--amber)}
+  .entry.phase-verdict .ephase{color:var(--stamp)}
+  .etitle{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:19px;
+    line-height:1.15;letter-spacing:-.01em;margin-bottom:5px}
+  .ebody{font-size:16px;color:var(--ink-2)}
+  .efig{font-family:"Spline Sans Mono",monospace;font-size:13px;color:var(--stamp);font-weight:600;display:inline-block;margin-top:7px}
+
+  /* ---------- LEGEND ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:16px 22px;margin:14px 0 4px;
+    font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend i{width:12px;height:12px;border-radius:50%;border:3px solid;display:inline-block}
+
+  /* ---------- ANOMALY NOTE ---------- */
+  .note{margin:40px 0 8px;border:1px dashed var(--rule-strong);background:var(--paper-2);
+    padding:22px 20px}
+  .note h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;
+    text-transform:uppercase;letter-spacing:-.01em;margin-bottom:10px;color:var(--stamp)}
+  .note p{font-size:16px;color:var(--ink-2);margin-bottom:10px}
+  .note p:last-child{margin-bottom:0}
+  .note b{color:var(--ink)}
+
+  footer{margin:50px 0 36px;padding-top:18px;border-top:2px solid var(--ink);
+    font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.05em;color:var(--ink-2)}
+  footer a{color:var(--stamp)}
+
+  @media(max-width:560px){
+    body{font-size:17px}
+    .split{grid-template-columns:1fr}
+    .split .acquit{border-right:none;border-bottom:1px solid var(--rule-strong)}
+    .entry{grid-template-columns:74px 1fr}
+    .date{font-size:11px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+  }
+
+  /* ---------- WATERMARK (anti-jiplak) ---------- */
+  .wm-tile{
+    position:fixed;inset:0;z-index:9990;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='185'%3E%3Ctext x='8' y='115' fill='%2316181C' fill-opacity='0.06' font-family='monospace' font-size='23' font-weight='700' transform='rotate(-28 150 92)'%3E@whothere635%3C/text%3E%3C/svg%3E");
+    background-repeat:repeat;
+  }
+  .wm-badge{
+    position:fixed;right:14px;bottom:14px;z-index:9992;pointer-events:none;
+    font-family:"Spline Sans Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;
+    color:var(--stamp);background:rgba(243,239,230,.86);
+    border:1.5px solid var(--stamp);border-radius:4px;padding:5px 10px;
+    transform:rotate(-3deg);backdrop-filter:blur(2px);
+    box-shadow:0 2px 8px rgba(22,24,28,.12)
+  }
+  .wm-badge b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+  .credit{font-family:"Spline Sans Mono",monospace}
+  .credit b{color:var(--stamp)}
+  @media(max-width:560px){ .wm-badge{font-size:10.5px;right:10px;bottom:10px} }
+  @media print{ .wm-tile{background-image:none} }
+</style>
+</head>
+<body>
+<div class="wm-tile" aria-hidden="true"></div>
+<div class="wm-badge" aria-hidden="true">© <b>@whothere635</b></div>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="filetag">
+      <span>Berkas Perkara No. 147/Pid.Sus-TPK/2025/PN Jkt.Pst</span>
+      <span class="stampbox">Belum Inkracht · Banding</span>
+    </div>
+    <div class="filetag" style="margin-bottom:0"><span class="credit">Analisis &amp; visual oleh <b>@whothere635</b></span><span>Threads</span></div>
+    <h1>Perkara<br>Chromebook
+      <span class="thin">Kronologi kasus korupsi pengadaan laptop pendidikan yang menjerat Nadiem Anwar Makarim</span>
+    </h1>
+    <p class="dek">Dari pertemuan dengan Google pada 2020 sampai vonis 10 tahun di Pengadilan Tipikor Jakarta Pusat, 30 Juni 2026 — termasuk dua temuan hakim yang saling bertolak belakang.</p>
+  </header>
+
+  <!-- VERDICT SPLIT -->
+  <section class="verdict reveal" aria-label="Ringkasan vonis">
+    <div class="vhead"><span>Amar Putusan</span><span>30 Juni 2026 · PN Tipikor Jakpus</span></div>
+    <div class="split">
+      <div class="acquit">
+        <div class="vlabel">Dakwaan Primer (Ps. 2)</div>
+        <div class="vbig">Bebas</div>
+        <p class="vsub">Memperkaya diri secara melawan hukum <b>tidak terbukti</b>. Unsur "melawan hukum" dinilai tidak terpenuhi — semua tindakan bersumber pada kewenangan jabatan.</p>
+      </div>
+      <div class="guilty">
+        <div class="vlabel">Dakwaan Subsider (Ps. 3)</div>
+        <div class="vbig">Bersalah</div>
+        <p class="vsub">Penyalahgunaan wewenang dalam pengadaan, dilakukan secara bersama-sama. Dinilai terencana, terstruktur, dan sistematis.</p>
+      </div>
+    </div>
+    <div class="sentence">
+      <span class="pill">Penjara<b>10 tahun</b></span>
+      <span class="pill">Denda<b>Rp1 M</b></span>
+      <span class="pill">Uang pengganti<b>Rp809,5 M</b></span>
+      <span class="vote">Komposisi hakim<b>4 – 1</b>1 dissenting → bebas</span>
+    </div>
+  </section>
+
+  <div class="seclabel">Kronologi Perkara</div>
+  <div class="legend">
+    <span><i style="border-color:var(--amber)"></i>Kebijakan &amp; pengadaan</span>
+    <span><i style="border-color:var(--ink-2)"></i>Penyelidikan &amp; penyidikan</span>
+    <span><i style="border-color:var(--ink)"></i>Persidangan</span>
+    <span><i style="border-color:var(--stamp);background:var(--stamp)"></i>Vonis</span>
+  </div>
+
+  <div class="timeline">
+
+    <div class="entry phase-policy reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">FEB 2020</div>
+        <div class="ecard">
+          <div class="ephase">Kebijakan &amp; pengadaan</div>
+          <div class="etitle">Pertemuan dengan Google Indonesia</div>
+          <div class="ebody">Nadiem, selaku Mendikbudristek, bertemu pihak Google membahas program Google for Education dengan perangkat Chromebook untuk masuk ke proyek digitalisasi pendidikan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-policy reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">6 MEI 2020</div>
+        <div class="ecard">
+          <div class="ephase">Kebijakan &amp; pengadaan</div>
+          <div class="etitle">Rapat Zoom yang mengabaikan peringatan</div>
+          <div class="ebody">Dalam rapat tertutup yang dipimpin Nadiem, sudah disampaikan bahwa Chromebook gagal dipakai pada 2018. Tim teknis awalnya merekomendasikan sistem operasi Windows.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-policy reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">2020</div>
+        <div class="ecard">
+          <div class="ephase">Kebijakan &amp; pengadaan</div>
+          <div class="etitle">Kajian teknis "dikunci" ke Chrome OS</div>
+          <div class="ebody">Menurut penyidik, kajian teknis yang semula netral diperintahkan diubah agar khusus merekomendasikan Chrome OS. Juknis &amp; Juklak pengadaan TIK 2020 sudah mengunci spesifikasi Chrome OS.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-policy reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">FEB 2021</div>
+        <div class="ecard">
+          <div class="ephase">Kebijakan &amp; pengadaan</div>
+          <div class="etitle">Permendikbud No. 5/2021 terbit</div>
+          <div class="ebody">Aturan DAK Fisik Pendidikan TA 2021 yang lampirannya mengunci spesifikasi Chrome OS. Total nilai proyek bantuan TIK ditaksir mencapai sekitar Rp9,3–9,9 triliun.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-probe reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">JUN 2025</div>
+        <div class="ecard">
+          <div class="ephase">Penyelidikan</div>
+          <div class="etitle">Kejagung mulai mengusut</div>
+          <div class="ebody">ICW dan KOPEL menyoroti kejanggalan pengadaan tanpa urgensi di awal pandemi. Kejaksaan Agung memeriksa sejumlah eks pejabat Kemendikbudristek.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-probe reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">15 JUL 2025</div>
+        <div class="ecard">
+          <div class="ephase">Penyidikan</div>
+          <div class="etitle">Empat tersangka &amp; penggeledahan GoTo</div>
+          <div class="ebody">Kejagung menetapkan 4 tersangka (termasuk Jurist Tan) dan menggeledah kantor GoTo, mendalami kaitan pemilihan Chromebook dengan investasi Google ke Gojek. Nadiem masih berstatus saksi.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-probe reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">4 SEP 2025</div>
+        <div class="ecard">
+          <div class="ephase">Penyidikan</div>
+          <div class="etitle">Nadiem ditetapkan tersangka</div>
+          <div class="ebody">Kejaksaan Agung resmi menetapkan Nadiem Makarim sebagai tersangka kasus korupsi pengadaan Chromebook periode 2019–2022.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-probe reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">13 OKT 2025</div>
+        <div class="ecard">
+          <div class="ephase">Praperadilan</div>
+          <div class="etitle">Praperadilan ditolak</div>
+          <div class="ebody">PN Jakarta Selatan menolak permohonan praperadilan Nadiem. Status tersangka dinyatakan tetap sah; penyidikan jalan terus.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-trial reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">8–9 DES 2025</div>
+        <div class="ecard">
+          <div class="ephase">Pra-sidang</div>
+          <div class="etitle">Berkas dilimpahkan, majelis ditetapkan</div>
+          <div class="ebody">Berkas empat terdakwa masuk ke PN Tipikor Jakpus. Majelis lima hakim ditunjuk: Purwanto S. Abdullah (ketua), Sunoto, Eryusman, Mardiantos, dan Andi Saputra.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-trial reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">JAN 2026</div>
+        <div class="ecard">
+          <div class="ephase">Persidangan</div>
+          <div class="etitle">Dakwaan dibacakan &amp; eksepsi</div>
+          <div class="ebody">Sidang dimulai. Nadiem membantah dan dalam eksepsinya menyebut perkaranya bukan pidana, melainkan benturan antara kelompok pembaru dan kelompok yang mempertahankan status quo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-trial reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">22 APR 2026</div>
+        <div class="ecard">
+          <div class="ephase">Persidangan</div>
+          <div class="etitle">Kubu Nadiem laporkan lima hakim</div>
+          <div class="ebody">Tim pengacara melaporkan majelis hakim ke KY, MA, Bawas MA, hingga DPR, mempersoalkan dugaan ketimpangan waktu pembuktian antara jaksa dan terdakwa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-trial reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">13 MEI 2026</div>
+        <div class="ecard">
+          <div class="ephase">Persidangan · Tuntutan</div>
+          <div class="etitle">Dituntut 18 tahun penjara</div>
+          <div class="ebody">Jaksa menuntut 18 tahun, denda Rp1 miliar, dan uang pengganti total ~Rp5,6 triliun (Rp809,5 M + Rp4,8 T), dengan teori memperkaya diri lewat ekosistem Google–Gojek.</div>
+          <span class="efig">TUNTUTAN: 18 TAHUN · UP ~Rp5,6 T</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-trial reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">2 JUN 2026</div>
+        <div class="ecard">
+          <div class="ephase">Persidangan · Pleidoi</div>
+          <div class="etitle">Minta bebas murni</div>
+          <div class="ebody">Nadiem menegaskan tak ada niat jahat maupun aliran dana ke kantongnya. Ia menyebut kekayaan Rp4,8 triliun adalah nilai saham GoTo saat IPO — bukan hasil pengadaan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry phase-verdict reveal">
+      <div class="spinecol"><span class="dot"></span></div>
+      <div>
+        <div class="date">30 JUN 2026</div>
+        <div class="ecard">
+          <div class="ephase">Vonis</div>
+          <div class="etitle">Divonis 10 tahun penjara</div>
+          <div class="ebody">Majelis menyatakan Nadiem bebas dari dakwaan primer namun bersalah atas dakwaan subsider. Putusan setebal 1.146 halaman, dengan satu hakim (Andi Saputra) dissenting menilai ia harus bebas. Nadiem langsung menyatakan banding.</div>
+          <span class="efig">VONIS: 10 TAHUN · DENDA Rp1 M · UP Rp809,5 M</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANOMALY -->
+  <div class="seclabel">Catatan Kritis</div>
+  <div class="note reveal">
+    <h3>Dua titik yang janggal</h3>
+    <p><b>1. Uang pengganti tanpa pengayaan.</b> Uang pengganti (Ps. 18 UU Tipikor) lazimnya dibatasi sebesar harta yang <i>diperoleh</i> terdakwa dari korupsi. Tapi majelis membebaskan Nadiem dari dakwaan memperkaya diri, lalu tetap membebankan Rp809,5 miliar. Dari apa angka itu ditarik jika pengayaan dinyatakan tidak terbukti? Ini diperkirakan menjadi argumen utama di banding.</p>
+    <p><b>2. Saham ≠ uang tunai.</b> Angka Rp4,8 triliun versi jaksa berbasis nilai saham GoTo saat IPO — kekayaan di atas kertas, bukan arus kas hasil korupsi. Majelis akhirnya <i>mencoret</i> angka ini, dan hakim dissenting menegaskan kenaikan nilai saham terjadi karena mekanisme pasar, bukan campur tangan terdakwa.</p>
+  </div>
+
+  <footer>
+    <p class="credit" style="font-size:13px;color:var(--ink);margin-bottom:10px">© 2026 <b>@whothere635</b> — dilarang menyalin tanpa atribusi.</p>
+    <p>Disusun dari pemberitaan persidangan (Kompas, Detik, CNN Indonesia, Tempo, Antara, Suara, Viva) hingga 30 Juni 2026. Status perkara: putusan tingkat pertama, belum berkekuatan hukum tetap. Bukan nasihat hukum.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){e.classList.add('in')});return;
+    }
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
